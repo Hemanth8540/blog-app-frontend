@@ -1,24 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Sidebar from "./pages/Sidebar";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Posts from "./pages/Posts";
+import CreatePost from "./pages/CreatePost";
+import Home from "./pages/Home";
 
 function App() {
+  const [token, setToken] = useState("");  // store JWT token
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+
+      {/* Sidebar on all pages */}
+      <Sidebar />
+
+      {/* Main Content Area (shifted right) */}
+      <div style={{ marginLeft: "70px", padding: "20px" }}>
+        <Routes>
+
+          <Route path="/" element={<Home />} />
+
+          <Route
+            path="/login"
+            element={<Login setToken={setToken} />}
+          />
+
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+
+          <Route
+            path="/posts"
+            element={<Posts token={token} />}
+          />
+
+          <Route
+            path="/create"
+            element={<CreatePost token={token} />}
+          />
+
+        </Routes>
+      </div>
+
+    </BrowserRouter>
   );
 }
 

@@ -1,0 +1,19 @@
+.posts-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial;
+}
+
+.post-card {
+  background: #603636;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.posts-title {
+  text-align: center;
+}

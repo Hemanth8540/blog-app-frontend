@@ -1,0 +1,43 @@
+/* Full screen center */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
+  font-family: Arial;
+  min-height: 100vh;
+  background: #121212;
+}
+
+/* Main title */
+.home-title {
+  color: white;
+  margin-bottom: 30px;
+}
+
+/* Card container */
+.home-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Individual card */
+.home-card {
+  width: 200px;
+  padding: 20px;
+  background: #1e1e1e;
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+/* Hover effect */
+.home-card:hover {
+  transform: scale(1.05);
+  background: #272727;
+}
